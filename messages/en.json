@@ -1,0 +1,158 @@
+{
+  "App": {
+    "title": "Subscription & Hidden Expense Detector",
+    "subtitle": "Upload your expenses PDF, pick your AI provider, and get concise recommendations focused only on duplicate or overlapping recurring charges.",
+    "steps": {
+      "upload": "Upload PDF",
+      "provider": "Choose Provider",
+      "analyze": "Analyze",
+      "results": "Recommendations"
+    },
+    "actions": {
+      "continue": "Continue",
+      "back": "Back",
+      "analyze": "Analyze expenses",
+      "reset": "Upload another PDF"
+    },
+    "selectedFile": {
+      "title": "Selected file",
+      "description": "You can change your file before running the analysis.",
+      "none": "No file selected",
+      "change": "Change file"
+    },
+    "providerLabels": {
+      "openai": "OpenAI",
+      "claude": "Claude",
+      "gemini": "Gemini"
+    },
+    "providerMismatch": {
+      "title": "Provider and key do not match",
+      "description": "This key looks like a {provider} key.",
+      "action": "Switch to {provider}"
+    },
+    "warnings": {
+      "title": "Provider temporarily unavailable",
+      "provider_fallback_used": "We used deterministic fallback recommendations because the selected provider hit a temporary limit."
+    }
+  },
+  "Language": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES"
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "UploadStep": {
+    "title": "Upload your expenses PDF",
+    "description": "Drag and drop your file or choose it manually.",
+    "dropzoneCta": "Drop your PDF here or click to upload",
+    "fileHint": "Accepted format: PDF",
+    "removeFile": "Remove file",
+    "parsingStatus": "Parsing your expenses data...",
+    "readyTitle": "File ready",
+    "readyDescription": "Great, your PDF is ready for analysis.",
+    "errorTitle": "Upload issue"
+  },
+  "ProviderStep": {
+    "title": "Choose an AI provider",
+    "description": "Select the provider you want to use for the explanation layer.",
+    "providers": {
+      "openai": {
+        "label": "OpenAI",
+        "description": "Use your temporary OpenAI API key."
+      },
+      "claude": {
+        "label": "Claude",
+        "description": "Use your temporary Anthropic API key."
+      },
+      "gemini": {
+        "label": "Gemini",
+        "description": "Use your temporary Gemini API key."
+      }
+    }
+  },
+  "TokenStep": {
+    "title": "Paste temporary token",
+    "description": "Your key is used only for this request.",
+    "label": "API key or token",
+    "placeholder": "Paste key here",
+    "toggleVisibility": "Toggle token visibility",
+    "privacy": "Your token is used only for this request and is not stored."
+  },
+  "AnalysisStep": {
+    "title": "Analyzing your expenses",
+    "description": "Running deterministic duplicate detection and provider explanation.",
+    "running": "We are preparing focused recommendations."
+  },
+  "ResultsStep": {
+    "recurring": {
+      "title": "Grouped recurring charges",
+      "description": "{count} recurring merchant groups detected.",
+      "empty": "No recurring groups were detected.",
+      "columns": {
+        "merchant": "Merchant",
+        "count": "Count",
+        "average": "Average charge",
+        "total": "Total charged"
+      }
+    },
+    "expenses": {
+      "title": "Extracted expenses",
+      "description": "{count} charges were extracted from your PDF.",
+      "notAvailable": "N/A",
+      "columns": {
+        "merchant": "Merchant",
+        "amount": "Amount",
+        "date": "Date"
+      }
+    },
+    "findings": {
+      "title": "Possible duplicates and overlaps",
+      "description": "{count} findings flagged for review.",
+      "empty": "No strong duplicates were found in this statement.",
+      "duplicateBadge": "Duplicate",
+      "reasonLabel": "Reason",
+      "recommendationLabel": "Recommended change",
+      "confidenceLabel": "Confidence",
+      "reasons": {
+        "same_merchant_similar_amount": "Repeated charges from the same merchant with similar amounts.",
+        "similar_merchant_overlapping_amount": "Similar merchants with overlapping amounts may represent duplicate services.",
+        "repeated_subscription_pattern": "Pattern suggests repeated subscription behavior."
+      },
+      "recommendations": {
+        "review_or_cancel_repeated": "Review and cancel repeated subscriptions if they are no longer needed.",
+        "consolidate_or_compare_plans": "Compare plans and consolidate into a single service when possible.",
+        "review_subscription_need": "Review whether this recurring service is still necessary."
+      }
+    },
+    "recommendations": {
+      "title": "Recommended changes",
+      "description": "Provider explanation constrained by deterministic findings.",
+      "duplicatesTitle": "Likely duplicates or overlaps",
+      "changesTitle": "Actions to review"
+    }
+  },
+  "EmptyState": {
+    "title": "No analysis yet",
+    "description": "Upload a PDF and run analysis to see recommendations.",
+    "hint": "This first version only focuses on duplicate and overlapping recurring charges."
+  },
+  "Errors": {
+    "title": "We could not complete the request",
+    "invalid_input": "Please verify provider and token fields.",
+    "missing_file": "Please upload a PDF file before continuing.",
+    "invalid_file_type": "Only PDF files are supported.",
+    "file_too_large": "The PDF is too large. Please upload a smaller file.",
+    "pdf_parse_failed": "We could not read this PDF. Try another statement.",
+    "no_expenses_found": "No expense lines were detected in this PDF.",
+    "provider_auth_failed": "Provider authentication failed. Please verify your API key and access.",
+    "provider_rate_limited": "Provider rate limit reached. Please wait a moment and try again.",
+    "provider_request_failed": "Provider request failed. Please verify your token and try again.",
+    "provider_invalid_response": "The provider returned an invalid answer format. Please try again.",
+    "provider_timeout": "The provider took too long to respond. Please try again.",
+    "analysis_failed": "Analysis failed. Please try again."
+  }
+}

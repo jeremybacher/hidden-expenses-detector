@@ -1,0 +1,158 @@
+{
+  "App": {
+    "title": "Detector de Suscripciones y Gastos Ocultos",
+    "subtitle": "Sube tu PDF de gastos, elige tu proveedor de IA y recibe recomendaciones breves enfocadas solo en cargos recurrentes duplicados o superpuestos.",
+    "steps": {
+      "upload": "Subir PDF",
+      "provider": "Elegir proveedor",
+      "analyze": "Analizar",
+      "results": "Recomendaciones"
+    },
+    "actions": {
+      "continue": "Continuar",
+      "back": "Atrás",
+      "analyze": "Analizar gastos",
+      "reset": "Subir otro PDF"
+    },
+    "selectedFile": {
+      "title": "Archivo seleccionado",
+      "description": "Puedes cambiar el archivo antes de ejecutar el análisis.",
+      "none": "No hay archivo seleccionado",
+      "change": "Cambiar archivo"
+    },
+    "providerLabels": {
+      "openai": "OpenAI",
+      "claude": "Claude",
+      "gemini": "Gemini"
+    },
+    "providerMismatch": {
+      "title": "El proveedor y la clave no coinciden",
+      "description": "Esta clave parece ser de {provider}.",
+      "action": "Cambiar a {provider}"
+    },
+    "warnings": {
+      "title": "Proveedor temporalmente no disponible",
+      "provider_fallback_used": "Se usaron recomendaciones determinísticas de respaldo porque el proveedor seleccionado alcanzó un límite temporal."
+    }
+  },
+  "Language": {
+    "label": "Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "Theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "UploadStep": {
+    "title": "Sube tu PDF de gastos",
+    "description": "Arrastra y suelta tu archivo o selecciónalo manualmente.",
+    "dropzoneCta": "Suelta tu PDF aquí o haz clic para subirlo",
+    "fileHint": "Formato aceptado: PDF",
+    "removeFile": "Quitar archivo",
+    "parsingStatus": "Procesando tus datos de gastos...",
+    "readyTitle": "Archivo listo",
+    "readyDescription": "Tu PDF está listo para el análisis.",
+    "errorTitle": "Problema al subir"
+  },
+  "ProviderStep": {
+    "title": "Elige un proveedor de IA",
+    "description": "Selecciona el proveedor que quieras usar para la capa de explicación.",
+    "providers": {
+      "openai": {
+        "label": "OpenAI",
+        "description": "Usa tu clave temporal de OpenAI."
+      },
+      "claude": {
+        "label": "Claude",
+        "description": "Usa tu clave temporal de Anthropic."
+      },
+      "gemini": {
+        "label": "Gemini",
+        "description": "Usa tu clave temporal de Gemini."
+      }
+    }
+  },
+  "TokenStep": {
+    "title": "Pega el token temporal",
+    "description": "Tu clave se usa solo para esta solicitud.",
+    "label": "Clave API o token",
+    "placeholder": "Pega la clave aquí",
+    "toggleVisibility": "Alternar visibilidad del token",
+    "privacy": "Tu token se usa solo para esta solicitud y no se almacena."
+  },
+  "AnalysisStep": {
+    "title": "Analizando tus gastos",
+    "description": "Ejecutando detección determinística y explicación del proveedor.",
+    "running": "Estamos preparando recomendaciones enfocadas."
+  },
+  "ResultsStep": {
+    "recurring": {
+      "title": "Cargos recurrentes agrupados",
+      "description": "Se detectaron {count} grupos de comercios recurrentes.",
+      "empty": "No se detectaron grupos recurrentes.",
+      "columns": {
+        "merchant": "Comercio",
+        "count": "Cantidad",
+        "average": "Cargo promedio",
+        "total": "Total cobrado"
+      }
+    },
+    "expenses": {
+      "title": "Gastos extraídos",
+      "description": "Se extrajeron {count} cargos de tu PDF.",
+      "notAvailable": "No disponible",
+      "columns": {
+        "merchant": "Comercio",
+        "amount": "Monto",
+        "date": "Fecha"
+      }
+    },
+    "findings": {
+      "title": "Posibles duplicados y superposiciones",
+      "description": "{count} hallazgos marcados para revisar.",
+      "empty": "No se encontraron duplicados fuertes en este resumen.",
+      "duplicateBadge": "Duplicado",
+      "reasonLabel": "Motivo",
+      "recommendationLabel": "Cambio recomendado",
+      "confidenceLabel": "Confianza",
+      "reasons": {
+        "same_merchant_similar_amount": "Cargos repetidos del mismo comercio con montos similares.",
+        "similar_merchant_overlapping_amount": "Comercios similares con montos superpuestos pueden representar servicios duplicados.",
+        "repeated_subscription_pattern": "El patrón sugiere comportamiento de suscripción repetida."
+      },
+      "recommendations": {
+        "review_or_cancel_repeated": "Revisa y cancela suscripciones repetidas si ya no son necesarias.",
+        "consolidate_or_compare_plans": "Compara planes y consolida en un solo servicio cuando sea posible.",
+        "review_subscription_need": "Revisa si este servicio recurrente sigue siendo necesario."
+      }
+    },
+    "recommendations": {
+      "title": "Cambios recomendados",
+      "description": "Explicación del proveedor limitada por los hallazgos determinísticos.",
+      "duplicatesTitle": "Duplicados o superposiciones probables",
+      "changesTitle": "Acciones para revisar"
+    }
+  },
+  "EmptyState": {
+    "title": "Aún no hay análisis",
+    "description": "Sube un PDF y ejecuta el análisis para ver recomendaciones.",
+    "hint": "Esta primera versión se enfoca solo en cargos recurrentes duplicados o superpuestos."
+  },
+  "Errors": {
+    "title": "No pudimos completar la solicitud",
+    "invalid_input": "Verifica los campos de proveedor y token.",
+    "missing_file": "Sube un archivo PDF antes de continuar.",
+    "invalid_file_type": "Solo se admiten archivos PDF.",
+    "file_too_large": "El PDF es demasiado grande. Sube un archivo más pequeño.",
+    "pdf_parse_failed": "No pudimos leer este PDF. Prueba con otro resumen.",
+    "no_expenses_found": "No se detectaron líneas de gastos en este PDF.",
+    "provider_auth_failed": "Falló la autenticación del proveedor. Verifica tu clave API y permisos.",
+    "provider_rate_limited": "Se alcanzó el límite del proveedor. Espera un momento e inténtalo otra vez.",
+    "provider_request_failed": "Falló la solicitud al proveedor. Verifica tu token e inténtalo de nuevo.",
+    "provider_invalid_response": "El proveedor devolvió un formato de respuesta inválido. Inténtalo de nuevo.",
+    "provider_timeout": "El proveedor tardó demasiado en responder. Inténtalo de nuevo.",
+    "analysis_failed": "El análisis falló. Inténtalo de nuevo."
+  }
+}
