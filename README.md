@@ -114,4 +114,4 @@ messages/
 
 ## License
 
-No license file has been added yet.
+MIT. See [`LICENSE`](LICENSE).
